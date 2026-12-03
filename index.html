@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Pixel Snake</title></head>
+<body style="background:#0d2818">
+<canvas id="game" width="320" height="320"></canvas>
+<script>
+const c = document.getElementById('game'), x = c.getContext('2d');
+let s = [{x:8,y:8}], d = {x:1,y:0};
+addEventListener('keydown', e => {
+  if (e.code === 'ArrowUp') d = {x:0,y:-1};
+  if (e.code === 'ArrowDown') d = {x:0,y:1};
+  if (e.code === 'ArrowLeft') d = {x:-1,y:0};
+  if (e.code === 'ArrowRight') d = {x:1,y:0};
+});
+setInterval(() => {
+  const h = { x: s[0].x + d.x, y: s[0].y + d.y };
+  s.unshift(h); s.pop();
+  x.fillStyle = '#0d2818'; x.fillRect(0,0,320,320);
+  x.fillStyle = '#7dff6a';
+  s.forEach(p => x.fillRect(p.x*16, p.y*16, 14, 14));
+}, 140);
+</script>
+</body>
+</html>
